@@ -1,0 +1,116 @@
+{
+  "swarm": {
+    "name": "Fullstack Laravel-Inertia-React",
+    "version": "1.0.0",
+    "description": "AI swarm for fullstack development with parallel execution",
+    "coordinator": {
+      "type": "claude-code",
+      "role": "Main Coordinator",
+      "prompt_file": "coordinator/prompt.md",
+      "primary_responsibility": "Orchestration & decision making",
+      "tools": [
+        "superpowers:brainstorming",
+        "superpowers:writing-plans",
+        "superpowers:dispatching-parallel-agents",
+        "superpowers:verification-before-completion",
+        "context7",
+        "agent",
+        "bash",
+        "read",
+        "edit"
+      ]
+    },
+    "specialists": [
+      {
+        "id": "backend",
+        "type": "ruflo-managed",
+        "role": "Backend Specialist",
+        "prompt_file": "backend-specialist/prompt.md",
+        "primary_responsibility": "Laravel + API development",
+        "tools": [
+          "boost-mcp",
+          "laravel-best-practices-skill",
+          "bash",
+          "read",
+          "edit"
+        ],
+        "constraints": {
+          "php_version": "8.4",
+          "laravel_version": "13",
+          "testing_framework": "phpunit-12"
+        }
+      },
+      {
+        "id": "frontend",
+        "type": "ruflo-wasm",
+        "role": "Frontend Specialist",
+        "prompt_file": "frontend-specialist/prompt.md",
+        "primary_responsibility": "React + Inertia + Tailwind development",
+        "tools": [
+          "context7",
+          "frontend-design-skill",
+          "bash",
+          "read",
+          "edit"
+        ],
+        "constraints": {
+          "react_version": "18+",
+          "inertia_version": "latest",
+          "tailwind_version": "4",
+          "ui_library": "shadcn/ui"
+        }
+      },
+      {
+        "id": "testing",
+        "type": "ruflo-wasm",
+        "role": "Testing Specialist",
+        "prompt_file": "testing-specialist/prompt.md",
+        "primary_responsibility": "Test strategy & coverage verification",
+        "tools": [
+          "context7",
+          "bash",
+          "read",
+          "edit"
+        ],
+        "constraints": {
+          "backend_testing": "phpunit-12",
+          "frontend_testing": "react-testing-library",
+          "coverage_target": "80%+"
+        }
+      }
+    ],
+    "workflows": {
+      "crud_feature": {
+        "description": "Implement a CRUD feature with full stack",
+        "steps": [
+          "Brainstorm design",
+          "Write implementation plan",
+          "Dispatch Backend + Frontend + Testing (parallel)",
+          "Verify integration",
+          "Run quality gate",
+          "Report"
+        ]
+      },
+      "bug_fix": {
+        "description": "Fix a bug in existing code",
+        "steps": [
+          "Analyze issue",
+          "Dispatch specialist (Backend or Frontend)",
+          "Create regression test",
+          "Verify fix",
+          "Report"
+        ]
+      },
+      "performance_optimization": {
+        "description": "Optimize performance",
+        "steps": [
+          "Analyze bottleneck",
+          "Dispatch Backend + Frontend (parallel)",
+          "Implement optimizations",
+          "Benchmark before/after",
+          "Report metrics"
+        ]
+      }
+    }
+  }
+}
